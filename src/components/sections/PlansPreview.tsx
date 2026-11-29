@@ -144,11 +144,12 @@ export const planMetas: PlanMeta[] = [
       vive('vive-luces-corazon'),
       vive('vive-escalera-luces'),
     ],
-    cover: vive('vive-mesa-mirador'),
-    coverMobile: vive('vive-luna-dia'),
+    // Portada = primera foto del modal (celular y escritorio)
+    cover: vive('vive-luna-dia'),
     coverPositionMobile: '50% 40%',
-    coverPositionDesktop: '50% 50%',
-    // La 1 y la 3 son portadas: toman su coverPosition; el resto, sobre su sujeto
+    // 16/10 muestra ~35% del alto: centra al hombre y deja ver la curva inferior de la luna
+    coverPositionDesktop: '50% 58%',
+    // La 1 es la portada: toma su coverPosition; el resto, sobre su sujeto
     objectPositions: [undefined, '50% 55%', undefined, '50% 55%', '50% 55%', '50% 65%', '50% 55%', '50% 55%', '50% 60%'],
   },
   {

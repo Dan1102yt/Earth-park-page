@@ -14,7 +14,7 @@ interface RoomMeta {
   id: string
   emoji: string
   status: 'available' | 'coming-soon'
-  image?: string
+  /** Solo fotos reales de Earth Park; sin fotos la tarjeta es solo de texto */
   images?: string[]
 }
 
@@ -27,14 +27,26 @@ interface RoomText {
 
 type Room = RoomMeta & RoomText
 
-// PLACEHOLDER: sin fotos reales de las habitaciones aún — swap por fotografía real de Earth Park
+// Solo Mariposa tiene fotos reales; las demás van sin foto (no usar stock ni placeholders)
 const roomMetas: RoomMeta[] = [
   { id: 'mariposa', emoji: '🦋', status: 'available', images: MARIPOSA_IMAGES },
-  { id: 'ancestros', emoji: '🌾', status: 'available', image: 'https://picsum.photos/seed/earthpark-room-ancestros/700/560' },
-  { id: 'colibri', emoji: '🐦', status: 'coming-soon', image: 'https://picsum.photos/seed/earthpark-room-colibri/700/560' },
-  { id: 'orquidea', emoji: '🌸', status: 'coming-soon', image: 'https://picsum.photos/seed/earthpark-room-orquidea/700/560' },
-  { id: 'frailejon', emoji: '🌿', status: 'coming-soon', image: 'https://picsum.photos/seed/earthpark-room-frailejon/700/560' },
+  { id: 'ancestros', emoji: '🌾', status: 'available' },
+  { id: 'colibri', emoji: '🐦', status: 'coming-soon' },
+  { id: 'orquidea', emoji: '🌸', status: 'coming-soon' },
+  { id: 'frailejon', emoji: '🌿', status: 'coming-soon' },
 ]
+
+function StatusBadge({ status, label, className = '' }: { status: RoomMeta['status']; label: string; className?: string }) {
+  return (
+    <span
+      className={`font-heading text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full ${
+        status === 'available' ? 'bg-musgo text-crema' : 'bg-dorado text-carbon'
+      } ${className}`}
+    >
+      {label}
+    </span>
+  )
+}
 
 function RoomCarousel({ images, alt }: { images: string[]; alt: string }) {
   const [index, setIndex] = useState(0)
@@ -70,18 +82,12 @@ function RoomCarousel({ images, alt }: { images: string[]; alt: string }) {
 function RoomModalContent({ room, statusLabel, detailsLabel }: { room: Room; statusLabel: string; detailsLabel: string }) {
   return (
     <div>
-      <ModalGallery images={room.images ?? [room.image!]} alt={room.name} />
+      {room.images && <ModalGallery images={room.images} alt={room.name} />}
       <div className="p-6 md:p-8">
-        <div className="flex items-center gap-3 mb-4">
+        <div className="flex items-center gap-3 mb-4 pr-10">
           <span className="text-3xl">{room.emoji}</span>
           <h2 className="font-heading text-3xl text-bosque dark:text-crema">{room.name}</h2>
-          <span
-            className={`ml-auto font-heading text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full ${
-              room.status === 'available' ? 'bg-musgo text-crema' : 'bg-dorado text-carbon'
-            }`}
-          >
-            {statusLabel}
-          </span>
+          <StatusBadge status={room.status} label={statusLabel} className="ml-auto shrink-0" />
         </div>
 
         <p className="font-body text-carbon dark:text-crema text-body mb-6">{room.concept}</p>
@@ -125,9 +131,10 @@ export function Lodging() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Mariposa (única con fotos) a todo el ancho; las demás, tarjetas de texto en 1 / 2 / 4 columnas */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {rooms.map((room, i) => (
-            <GlowCard key={room.id} glowColor={i % 2 === 0 ? 'yellow' : 'neon'} className="h-full">
+            <GlowCard key={room.id} glowColor={i % 2 === 0 ? 'yellow' : 'neon'} className={`h-full ${room.images ? 'sm:col-span-2 lg:col-span-4' : ''}`}>
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -138,31 +145,30 @@ export function Lodging() {
                 onClick={() => setSelectedRoom(room)}
                 onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedRoom(room) } }}
                 className={`relative z-10 h-full bg-white dark:bg-bosque-surface rounded-3xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow duration-300 cursor-pointer ${
-                  room.status === 'coming-soon' ? 'ring-2 ring-dorado/40' : ''
-                }`}
+                  room.images ? 'md:flex' : 'flex flex-col'
+                } ${room.status === 'coming-soon' ? 'ring-2 ring-dorado/40' : ''}`}
               >
-                <div className="relative h-64 sm:h-72 overflow-hidden">
-                  {room.images ? (
-                    <RoomCarousel images={room.images} alt={room.name} />
-                  ) : (
-                    <img src={room.image} alt={room.name} loading="lazy" className="w-full h-full object-cover" />
-                  )}
-                  {room.status === 'coming-soon' && (
-                    <div className="absolute inset-0 bg-carbon/15" />
-                  )}
-                  <span className="absolute top-4 left-4 text-3xl bg-white/90 dark:bg-bosque-surface/90 rounded-full w-12 h-12 flex items-center justify-center">
-                    {room.emoji}
-                  </span>
-                  <span
-                    className={`absolute top-4 right-4 font-heading text-xs font-bold uppercase tracking-wide px-3 py-1.5 rounded-full ${
-                      room.status === 'available' ? 'bg-musgo text-crema' : 'bg-dorado text-carbon'
-                    }`}
-                  >
-                    {statusLabels[room.status]}
-                  </span>
-                </div>
+                {room.images && (
+                  <div className="relative h-64 sm:h-80 md:h-auto md:min-h-96 md:w-1/2 shrink-0 overflow-hidden">
+                    <div className="absolute inset-0">
+                      <RoomCarousel images={room.images} alt={room.name} />
+                    </div>
+                    <span className="absolute top-4 left-4 text-3xl bg-white/90 dark:bg-bosque-surface/90 rounded-full w-12 h-12 flex items-center justify-center">
+                      {room.emoji}
+                    </span>
+                    <StatusBadge status={room.status} label={statusLabels[room.status]} className="absolute top-4 right-4" />
+                  </div>
+                )}
 
-                <div className="p-6 md:p-8">
+                <div className="flex flex-1 flex-col p-6 md:p-8">
+                  {!room.images && (
+                    <div className="flex items-start justify-between gap-3 mb-5">
+                      <span className="text-3xl rounded-full w-14 h-14 flex items-center justify-center bg-dorado/15 dark:bg-crema/10">
+                        {room.emoji}
+                      </span>
+                      <StatusBadge status={room.status} label={statusLabels[room.status]} />
+                    </div>
+                  )}
                   <h3 className="font-heading text-2xl text-bosque dark:text-crema mb-3">{room.name}</h3>
                   <p className="font-body text-carbon dark:text-crema text-body mb-3">
                     {room.concept}
@@ -171,6 +177,22 @@ export function Lodging() {
                     <p className="font-body text-dorado/90 dark:text-dorado text-xs italic leading-relaxed">
                       {room.designNote}
                     </p>
+                  )}
+                  {/* En la tarjeta ancha (con fotos) se muestran los detalles para no dejar espacio vacío */}
+                  {room.images && room.amenities && (
+                    <ul className="hidden md:block space-y-2 mt-2">
+                      {room.amenities.map((item) => (
+                        <li key={item} className="flex gap-2 font-body text-carbon/80 dark:text-crema/80 text-sm leading-snug">
+                          <Check size={16} className="text-musgo shrink-0 mt-0.5" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {room.images && (
+                    <span className="mt-auto pt-6 font-body text-sm font-medium text-terracota dark:text-dorado">
+                      {t('gastronomy.seeMore')} →
+                    </span>
                   )}
                 </div>
               </motion.div>

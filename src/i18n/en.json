@@ -89,8 +89,8 @@
     "cta": "Explore all the stations"
   },
   "ctaReserva": {
-    "title": "Plan your visit",
-    "subtitle": "If you're staying overnight or coming as a group, message us on WhatsApp and we'll secure your spot.",
+    "title": "Book your visit",
+    "subtitle": "Message us on WhatsApp to confirm your date and secure your spot.",
     "button": "Message us on WhatsApp"
   },
   "galleryPreview": {
@@ -373,6 +373,7 @@
     "dinnerHours": "7:00 PM – 9:00 PM",
     "otherFlavorsHeading": "Other Flavors at Earth Park",
     "featuredBadge": "House specialty",
+    "seeMore": "See more",
     "dishes": {
       "caldo": {
         "name": "Caldo Campesino Earth Park (Farmer's Soup)",
@@ -443,7 +444,7 @@
       "parking": { "q": "Is there an extra charge for parking?", "a": "No, parking is free for all visitors." },
       "transport": { "q": "Do the plans include transportation?", "a": "Transportation is not included in any plan. Check the 'Includes' section of each plan to see whether a guide is included." },
       "kids": { "q": "Do children pay?", "a": "Children under 5 are free. Bring them along and enjoy Earth Park as a family!" },
-      "reserve": { "q": "Do I need to book?", "a": "You don't need to book to visit the park for the day: we're open Tuesday to Sunday and on public holidays, from 10 a.m. to 10 p.m. If you want to stay overnight, or you're coming as a group or with a full plan (lodging and meals), message us on WhatsApp to secure your spot." },
+      "reserve": { "q": "Do I need to book?", "a": "Yes, all visits require advance booking. We're open Tuesday to Sunday and on public holidays, from 10\u00a0a.m. to 10\u00a0p.m. Message us on WhatsApp to confirm your date and secure your spot." },
       "smoking": { "q": "Can I smoke?", "a": "Earth Park is a smoke-free and tobacco-free space." },
       "whatToBring": { "q": "What should I bring for my visit?", "a": "Comfortable clothing, sunscreen, and lots of enthusiasm to connect with nature." },
       "petFriendly": { "q": "Is Earth Park pet-friendly?", "a": "Yes! We love having your pet join you. We ask that you keep them on a leash, not let them up on the beds (for hygiene), and always clean up after them, no exceptions — that way we keep the space nice for everyone." }
