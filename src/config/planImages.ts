@@ -54,6 +54,8 @@ const VIVE = 'vive-earth-park'
  */
 const RESPONSIVE: Record<string, ResponsiveEntry> = Object.fromEntries([
   ['/images/planes/instituciones/instituciones-1.webp', { width: 1200, variants: [480, 800] }],
+  photo(MACANAL, 'macanal-portada-1', 1600, 3548),
+  photo(MACANAL, 'macanal-portada-2', 1600, 3548),
   photo(MACANAL, 'macanal-piscina-lago-h', 1600, 722),
   photo(MACANAL, 'macanal-lancha', 1600, 722),
   photo(MACANAL, 'macanal-piscina-lago-v', 1600, 3548),
@@ -62,6 +64,8 @@ const RESPONSIVE: Record<string, ResponsiveEntry> = Object.fromEntries([
   photo(MACANAL, 'macanal-atardecer-h', 1600, 722),
   photo(MACANAL, 'macanal-atardecer-v', 1600, 3548),
   photo(MACANAL, 'macanal-moto-acuatica', 1600, 722),
+  photo(TESOROS, 'tesoros-portada-1', 1600, 1200),
+  photo(TESOROS, 'tesoros-portada-2', 1472, 3264),
   photo(TESOROS, 'tesoros-vista-embalse', 1600, 1200),
   photo(TESOROS, 'tesoros-lancha-1', 1472, 3264),
   photo(TESOROS, 'tesoros-lancha-2', 1600, 3548),

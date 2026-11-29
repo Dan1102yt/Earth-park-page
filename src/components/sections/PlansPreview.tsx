@@ -66,6 +66,8 @@ export const planMetas: PlanMeta[] = [
     slug: 'tesoros-del-valle-de-tenza',
     price: 954000,
     images: [
+      tesoros('tesoros-portada-1'),
+      tesoros('tesoros-portada-2'),
       tesoros('tesoros-vista-embalse'),
       tesoros('tesoros-lancha-1'),
       tesoros('tesoros-lancha-2'),
@@ -78,17 +80,20 @@ export const planMetas: PlanMeta[] = [
       tesoros('tesoros-almuerzo'),
       tesoros('tesoros-velas'),
     ],
-    cover: tesoros('tesoros-vista-embalse'),
-    coverMobile: tesoros('tesoros-lancha-1'),
-    coverPositionMobile: '50% 68%',
-    coverPositionDesktop: '50% 50%',
+    // Escritorio: embalse (recorta cielo); celular: cascada con el grupo al pie
+    cover: tesoros('tesoros-portada-1'),
+    coverMobile: tesoros('tesoros-portada-2'),
+    coverPositionMobile: '50% 80%',
+    coverPositionDesktop: '50% 80%',
     // Encuadre sobre el sujeto de cada foto (mismo índice que images)
-    objectPositions: ['45% 50%', '50% 68%', '50% 62%', '50% 50%', '50% 50%', '50% 70%', '50% 55%', '50% 55%', '50% 62%', '50% 50%', '50% 45%'],
+    objectPositions: [undefined, '50% 80%', '45% 50%', '50% 68%', '50% 62%', '50% 50%', '50% 50%', '50% 70%', '50% 55%', '50% 55%', '50% 62%', '50% 50%', '50% 45%'],
   },
   {
     slug: 'conoce-y-descansa-en-macanal',
     price: 543000,
     images: [
+      macanal('portada-1'),
+      macanal('portada-2'),
       macanal('piscina-lago-h'),
       macanal('lancha'),
       macanal('piscina-lago-v'),
@@ -98,12 +103,14 @@ export const planMetas: PlanMeta[] = [
       macanal('atardecer-v'),
       macanal('moto-acuatica'),
     ],
-    cover: macanal('piscina-lago-h'),
-    coverMobile: macanal('piscina-lago-v'),
-    coverPositionMobile: '50% 60%',
-    coverPositionDesktop: '50% 55%',
+    // Sin horizontales en las fotos nuevas: escritorio recorta la franja de embalse y nubes de una vertical;
+    // celular: pareja frente al letrero MACANAL
+    cover: macanal('portada-1'),
+    coverMobile: macanal('portada-2'),
+    coverPositionMobile: '50% 56%',
+    coverPositionDesktop: '50% 52%',
     // Encuadre propio de las verticales en el visor 4/3 del escritorio
-    objectPositions: [undefined, undefined, '50% 60%', undefined, undefined, undefined, '50% 45%', undefined],
+    objectPositions: [undefined, '50% 45%', undefined, undefined, '50% 60%', undefined, undefined, undefined, '50% 45%', undefined],
   },
   {
     slug: 'hollywood-boyacense',
