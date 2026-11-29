@@ -107,7 +107,7 @@ export const planMetas: PlanMeta[] = [
     // celular: pareja frente al letrero MACANAL
     cover: macanal('portada-1'),
     coverMobile: macanal('portada-2'),
-    coverPositionMobile: '50% 56%',
+    coverPositionMobile: '50% 46%',
     coverPositionDesktop: '50% 52%',
     // Encuadre propio de las verticales en el visor 4/3 del escritorio
     objectPositions: [undefined, '50% 45%', undefined, undefined, '50% 60%', undefined, undefined, undefined, '50% 45%', undefined],
