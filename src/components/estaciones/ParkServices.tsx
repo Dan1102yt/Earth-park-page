@@ -1,7 +1,7 @@
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
-import { ArrowRight, BedDouble, ChefHat, CigaretteOff, PawPrint, ShoppingBag, SquareParking, Toilet, UtensilsCrossed, Wifi, type LucideIcon } from 'lucide-react'
+import { ArrowRight, BedDouble, ChefHat, CigaretteOff, PawPrint, ShoppingBag, SquareParking, Toilet, Wifi, type LucideIcon } from 'lucide-react'
 
 // Servicios con página propia: tarjeta con descripción corta y enlace
 const FEATURED: { key: string; icon: LucideIcon; to: string }[] = [
@@ -13,7 +13,6 @@ const FEATURED: { key: string; icon: LucideIcon; to: string }[] = [
 const SERVICES: { key: string; icon: LucideIcon }[] = [
   { key: 'parking', icon: SquareParking },
   { key: 'pets', icon: PawPrint },
-  { key: 'restaurant', icon: UtensilsCrossed },
   { key: 'restrooms', icon: Toilet },
   { key: 'shop', icon: ShoppingBag },
   { key: 'smokeFree', icon: CigaretteOff },
@@ -59,8 +58,7 @@ export function ParkServices() {
         ))}
       </ul>
 
-      {/* flex-wrap centrado: la última fila queda centrada en vez de dejar una tarjeta huérfana a la izquierda */}
-      <ul className="flex flex-wrap justify-center gap-4">
+      <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
         {SERVICES.map(({ key, icon: Icon }, i) => (
           <motion.li
             key={key}
@@ -68,7 +66,7 @@ export function ParkServices() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
             transition={{ delay: i * 0.05, duration: 0.5, ease: 'easeOut' }}
-            className={`w-[calc(50%-8px)] sm:w-[calc(25%-12px)] lg:w-[calc((100%-96px)/7)] flex flex-col items-center justify-start gap-3 text-center px-3 py-5 ${CARD}`}
+            className={`flex flex-col items-center justify-start gap-3 text-center px-3 py-5 ${CARD}`}
           >
             <span className={ICON_WRAP}>
               <Icon size={24} strokeWidth={1.75} className="text-bosque dark:text-dorado" aria-hidden />

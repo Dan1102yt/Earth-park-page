@@ -89,8 +89,8 @@
     "cta": "Explora todas las estaciones"
   },
   "ctaReserva": {
-    "title": "Reserva tu experiencia",
-    "subtitle": "Cupos limitados — escríbenos por WhatsApp para asegurar tu cupo",
+    "title": "Planea tu visita",
+    "subtitle": "Si te hospedas o vienes en grupo, escríbenos por WhatsApp y aseguramos tu cupo.",
     "button": "Escribir por WhatsApp"
   },
   "galleryPreview": {
@@ -284,7 +284,6 @@
     "items": {
       "parking": "Parqueadero incluido",
       "pets": "Pet-friendly",
-      "restaurant": "Restaurante / Vivero & Café",
       "restrooms": "Baños",
       "shop": "Tienda de souvenirs",
       "smokeFree": "Espacio libre de humo y tabaco",
