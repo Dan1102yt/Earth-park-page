@@ -5,6 +5,8 @@ interface ModalGalleryProps {
   images: string[]
   alt: string
   initialIndex?: number
+  /** Foto inicial en el carrusel del celular (<768px) de la galería responsive (default: initialIndex) */
+  initialIndexMobile?: number
   objectPositions?: (string | undefined)[] // encuadre por foto, opcional (default: center)
   /**
    * Galería responsive (Planes): celular = carrusel deslizable 4/5 con puntos y contador;
@@ -25,6 +27,9 @@ interface ModalGalleryProps {
   /** Versión liviana de cada foto para el fondo desenfocado (default: la misma foto) */
   blurSrcs?: (string | undefined)[]
 }
+
+/** Corte celular / escritorio de la galería responsive (Tailwind md, igual que md:hidden) */
+const DESKTOP_MEDIA = '(min-width: 768px)'
 
 export function ModalGallery(props: ModalGalleryProps) {
   return props.responsive ? <ResponsiveGallery {...props} /> : <ClassicGallery {...props} />
@@ -94,6 +99,7 @@ function ResponsiveGallery({
   images,
   alt,
   initialIndex = 0,
+  initialIndexMobile,
   objectPositions,
   objectPositionsMobile,
   srcSets,
@@ -103,7 +109,11 @@ function ResponsiveGallery({
 }: ModalGalleryProps) {
   const total = images.length
   const multi = total > 1
-  const [index, setIndex] = useState(initialIndex)
+  // Foto inicial según el modo visible al abrir; el carrusel del celular se lleva ahí en el primer sync
+  const [startIndex] = useState(() =>
+    initialIndexMobile !== undefined && !window.matchMedia(DESKTOP_MEDIA).matches ? initialIndexMobile : initialIndex,
+  )
+  const [index, setIndex] = useState(startIndex)
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbsRef = useRef<HTMLDivElement>(null)
   const settleTimer = useRef<number | undefined>(undefined)
@@ -171,7 +181,7 @@ function ResponsiveGallery({
     srcSet: srcSets?.[i],
     sizes: srcSets?.[i] ? sizes : undefined,
     alt: `${alt} — foto ${i + 1}`,
-    loading: (i === 0 ? 'eager' : 'lazy') as 'eager' | 'lazy',
+    loading: (i === startIndex ? 'eager' : 'lazy') as 'eager' | 'lazy',
     decoding: 'async' as const,
   })
 
@@ -203,7 +213,7 @@ function ResponsiveGallery({
                     src={blurSrcs?.[i] ?? img}
                     alt=""
                     aria-hidden="true"
-                    loading={i === 0 ? 'eager' : 'lazy'}
+                    loading={i === startIndex ? 'eager' : 'lazy'}
                     decoding="async"
                     draggable={false}
                     className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl brightness-90"

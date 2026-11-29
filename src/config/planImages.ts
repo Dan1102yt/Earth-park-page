@@ -12,6 +12,11 @@ export const coverOf = (plan: PlanMeta) => plan.cover ?? plan.images[0]
 /** Portada del plan en celular (<768px). Default: la misma de escritorio */
 export const coverMobileOf = (plan: PlanMeta) => plan.coverMobile ?? coverOf(plan)
 
+/** Posición de la portada de cada modo dentro de images (el modal abre ahí). 0 si no está en la galería */
+export function coverIndex(plan: PlanMeta, mode: 'mobile' | 'desktop'): number {
+  return Math.max(0, plan.images.indexOf(mode === 'mobile' ? coverMobileOf(plan) : coverOf(plan)))
+}
+
 /**
  * Encuadre de cada foto del modal. Una posición propia (objectPositions) manda;
  * si no hay, la portada de cada modo usa su coverPosition.

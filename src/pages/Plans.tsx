@@ -9,7 +9,7 @@ import { ModalGallery } from '../components/ui/ModalGallery'
 import { GlowCard } from '../components/ui/GlowCard'
 import { usePlans, formatPrice, type Plan } from '../components/sections/PlansPreview'
 import { PlanCover } from '../components/ui/PlanCover'
-import { galleryPositions, planMobileFit, planSmallSrc, planSrcSet, PLAN_CARD_SIZES, PLAN_MODAL_SIZES } from '../config/planImages'
+import { coverIndex, galleryPositions, planMobileFit, planSmallSrc, planSrcSet, PLAN_CARD_SIZES, PLAN_MODAL_SIZES } from '../config/planImages'
 import { INCLUDE_SECTIONS } from '../config/plans'
 import { PlansJsonLd } from '../components/seo/PlansJsonLd'
 
@@ -75,6 +75,9 @@ export function Plans() {
               key={activePlan.slug}
               responsive
               images={activePlan.images}
+              // Abre en la foto que la tarjeta mostró como portada en este viewport
+              initialIndex={coverIndex(activePlan, 'desktop')}
+              initialIndexMobile={coverIndex(activePlan, 'mobile')}
               alt={activePlan.title}
               objectPositions={galleryPositions(activePlan, 'desktop')}
               objectPositionsMobile={galleryPositions(activePlan, 'mobile')}
