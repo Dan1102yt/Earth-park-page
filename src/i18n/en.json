@@ -276,6 +276,11 @@
   },
   "services": {
     "heading": "Services",
+    "featuredCta": "Learn more",
+    "featured": {
+      "lodging": { "title": "Lodging", "description": "Themed rooms surrounded by nature, to rest in the Valle de Tenza." },
+      "gastronomy": { "title": "Gastronomy", "description": "Food with local flavor, made with ingredients from the region." }
+    },
     "items": {
       "parking": "Parking included",
       "pets": "Pet-friendly",
@@ -439,7 +444,7 @@
       "parking": { "q": "Is there an extra charge for parking?", "a": "No, parking is free for all visitors." },
       "transport": { "q": "Do the plans include transportation?", "a": "Transportation is not included in any plan. Check the 'Includes' section of each plan to see whether a guide is included." },
       "kids": { "q": "Do children pay?", "a": "Children under 5 are free. Bring them along and enjoy Earth Park as a family!" },
-      "reserve": { "q": "How do I book my visit?", "a": "You don't need to book in advance. If you're coming as a group or want a full plan (lodging, meals), message us on WhatsApp to secure your spot." },
+      "reserve": { "q": "Do I need to book?", "a": "You don't need to book to visit the park for the day: we're open Tuesday to Sunday and on public holidays, from 10 a.m. to 10 p.m. If you want to stay overnight, or you're coming as a group or with a full plan (lodging and meals), message us on WhatsApp to secure your spot." },
       "smoking": { "q": "Can I smoke?", "a": "Earth Park is a smoke-free and tobacco-free space." },
       "whatToBring": { "q": "What should I bring for my visit?", "a": "Comfortable clothing, sunscreen, and lots of enthusiasm to connect with nature." },
       "petFriendly": { "q": "Is Earth Park pet-friendly?", "a": "Yes! We love having your pet join you. We ask that you keep them on a leash, not let them up on the beds (for hygiene), and always clean up after them, no exceptions — that way we keep the space nice for everyone." }
